@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+ENV/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.kubeconfig
+
+# SQL databases and local data
+*.db
+*.sqlite
+*.sqlite3
+*.sqlitedb
+*.csv
+*.parquet
+
+# Kubernetes / Helm local artifacts
+.kube/
+charts/*/charts/
+charts/*/tmpcharts/
+*.tgz
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
