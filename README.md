@@ -1,4 +1,4 @@
-# {{PROJECT_TITLE}}
+# REP BIG PROJECT
 
 ## Authors
 
@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- Access to the Onyxia platform ({{ONYXIA_URL}})
+- Access to the Onyxia platform https://onyxia.adm.adaltas.cloud/
 - Python {{PYTHON_VERSION}} (or other languages you will use)
 - {{OTHER_PREREQUISITES}}
 
@@ -27,8 +27,8 @@
 
 ## S3 storage layout
 
-- **Raw data bucket / prefix**: `s3://{{RAW_BUCKET}}/{{RAW_PREFIX}}/`
-- **Processed data bucket / prefix**: `s3://{{PROCESSED_BUCKET}}/{{PROCESSED_PREFIX}}/`
+- **Raw data bucket / prefix**: `s3://user-m-benlkhir-ece/bronze/`
+- **Processed data bucket / prefix**: `s3://user-m-benlkhir-ece/silver/`
 
 ## Reproduction procedure
 
@@ -38,11 +38,13 @@
    git clone https://github.com/Marwan-bkr/bigdata_project.git
    cd bigdata_project
    ```
+
 2. Pull the raw dataset into the S3 bucket (replace `{{RAW_BUCKET}}` if needed)  
    
    ```bash
    aws s3 cp {{LOCAL_DATASET_PATH}} s3://{{RAW_BUCKET}}/{{RAW_PREFIX}}/ --recursive
    ```
+
 3. Launch the pipeline (example for a Python script)  
    
    ```bash
@@ -52,11 +54,13 @@
                  --parameter processed_bucket={{PROCESSED_BUCKET}} \
                  --parameter processed_prefix={{PROCESSED_PREFIX}}
    ```
+
 4. Verify the output  
    
    ```bash
    aws s3 ls s3://{{PROCESSED_BUCKET}}/{{PROCESSED_PREFIX}}/
    ```
+
 5. (Optional) Restart a failed step: `{{RESTART_INSTRUCTION}}`
 
 ## Evidence
