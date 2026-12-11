@@ -196,6 +196,7 @@ is in `README.md` and `src/scripts/REPRODUCE.md`. Summary:
    ```
    
    Then produce and push the normalised version to **silver/stage1**:
+   
    ```bash
    python3 src/pyspark/normalize_raw.py --in data/bronze/perfume_metadata.csv --out data/silver/stage1/perfume_metadata_normalized.csv
    aws s3 --profile default cp data/silver/stage1/perfume_metadata_normalized.csv \
@@ -242,8 +243,7 @@ is captured. *(All required by the brief.)*
 | 04  | Spark job execution trace (ETL)        | `evidence/03_spark_etl_ui.png`        |
 | 05  | Spark job execution trace (analytics)  | `evidence/03b_spark_analytics_ui.png` |
 | 06  | Analytics result + verifiable number   | `evidence/04_analytics_result.png`    |
-| 07  | Clean reproduction from scratch        | `evidence/05_reproduction.png`        |
-| 08  | Independent verification command       | `evidence/06_verify.png`              |
+| 07  | Analytics result + verifiable number   | `evidence/04b_analytics_result.png`   |
 
 ---
 
