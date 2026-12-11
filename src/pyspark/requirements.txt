@@ -1,0 +1,4 @@
+# PySpark is provided by the Onyxia Spark service.
+# For local reproduction, install via pip:
+#   pip install pyspark==3.5.*
+pyspark>=3.5,<4

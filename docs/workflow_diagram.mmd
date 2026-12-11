@@ -1,5 +1,19 @@
 flowchart TD
-    A[{{RAW_DATA_SOURCE}}] --> B[{{INGESTION_STEP}}]
-    B --> C[{{TRANSFORMATION_STEP}}]
-    C --> D[{{ANALYSIS_STEP}}]
-    D --> E[{{PROCESSED_DATA_DESTINATION}}]
+    subgraph S3["Onyxia S3 bucket (user-m-benlkhir-ece)"]
+        B[Bronze<br/>perfume_metadata.csv]
+        B2[Silver stage1<br/>perfume_metadata_normalized]
+        S[Silver stage2<br/>parquet]
+        G[Gold<br/>top_notes_ranking / gender_distribution]
+    end
+
+    B -->|normalize_raw.py<br/>fix quotes + newlines| B2
+    B2 -->|pipeline.py<br/>Spark read + transform| S
+    S -->|analyze.py / export_results.py<br/>explode + groupBy| G
+
+    P[scraper / HuggingFace source] --> B
+    G --> R[Research answer: vanilla = 112]
+
+    style B fill:#cd7f32,color:#fff
+    style B2 fill:#a0522d,color:#fff
+    style S fill:#c0c0c0,color:#111
+    style G fill:#ffd700,color:#111

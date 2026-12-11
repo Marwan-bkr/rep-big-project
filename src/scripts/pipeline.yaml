@@ -1,0 +1,46 @@
+# Onyxia submission YAML for the perfume pipeline.
+#
+# Usage (onyxia CLI, optional):
+#   onyxia submit --file src/scripts/pipeline.yaml \
+#     --parameter raw_bucket=user-m-benlkhir-ece \
+#     --parameter processed_bucket=user-m-benlkhir-ece
+#
+# Equivalent direct command (recommended, see REPRODUCE.md):
+#   spark-submit --master local[*] \
+#     --packages org.apache.hadoop:hadoop-aws:3.3.6 \
+#     --py-files src/pyspark/session.py,src/pyspark/load.py,src/pyspark/preprocess.py,src/pyspark/__init__.py \
+#     src/pyspark/pipeline.py \
+#     --raw  s3a://$RAW_BUCKET/data/silver/stage1/perfume_metadata_normalized \
+#     --out  s3a://$PROCESSED_BUCKET/data/silver/stage2/parquet
+
+metadata:
+  name: perfume-etl
+  namespace: s8
+  service: vscode-pyspark
+
+spec:
+  files:
+    pipeline: src/pyspark/pipeline.py
+    session: src/pyspark/session.py
+    load: src/pyspark/load.py
+    preprocess: src/pyspark/preprocess.py
+  packages:
+    - org.apache.hadoop:hadoop-aws:3.3.6
+  pyFiles:
+    - src/pyspark/session.py
+    - src/pyspark/load.py
+    - src/pyspark/preprocess.py
+    - src/pyspark/__init__.py
+  args:
+    - "--raw"
+    - "s3a://{{ raw_bucket }}/data/silver/stage1/perfume_metadata_normalized"
+    - "--out"
+    - "s3a://{{ processed_bucket }}/data/silver/stage2/parquet"
+
+parameters:
+  raw_bucket:
+    type: string
+    default: user-m-benlkhir-ece
+  processed_bucket:
+    type: string
+    default: user-m-benlkhir-ece
