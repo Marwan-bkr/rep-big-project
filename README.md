@@ -3,7 +3,7 @@
 ## Authors
 
 - BENLKHIR Marwan
-- GALULA Jeremie
+- GALLULA Jeremie
 
 ## Prerequisites
 

@@ -28,6 +28,8 @@ bronze → silver → gold Medallion flow using Spark and S3.
 | **Size**          | 0.40 Mo raw CSV (256 rows × 13 columns)                             |
 | **Origin**        | Composite of the 3 top note lists + JSON "accords"/"ratings" fields |
 
+
+
 **Schema (raw CSV)** — full detail in `docs/data_dictionary.md`:
 
 | Column                                    | Raw type   | Silver type (after ETL)  |
@@ -69,6 +71,9 @@ flowchart TD
   for Catalyst — a lambda-based version cannot be auto-optimised. We chose the
   **DataFrame API over Spark SQL** for type safety and readability; both compile
   to the same Catalyst plan (verified for the dedup/aggregation).
+
+![03_spark_etl_ui.png](/Users/marwan/Documents/ece-dev/S9/bigData/mylabs/project/rep-big-project/local-images/05fb43d5c0510a31c3bf9ba225b8246ab63fa233.png)
+
 - **Parquet instead of CSV/JSON for the Silver layer.** Parquet is columnar
   (dictionary encoding, row-group skipping, vectorised reads) — dramatically
   cheaper on read for analytic queries than CSV. Storing the notes as
@@ -81,6 +86,9 @@ flowchart TD
 - **Medallion layered architecture (bronze/silver/gold).** Bronze = unchanged
   raw (provenance), Silver = typed/cleaned Parquet, Gold = aggregated answers.
   This is the reference modelling of the course and keeps each layer idempotent.
+
+![03b_spark_analytics_ui.png](/Users/marwan/Documents/ece-dev/S9/bigData/mylabs/project/rep-big-project/local-images/0d636fcaef80f124caa5b2af89ba6ee49d0843c3.png)
+
 - **Normalisation as a first step.** The scraped file is not strict CSV (see
   §4); a cheap Python `csv` re-emit yields a single valid-record-per-row file
   that Spark reads deterministically. This is the bronze "clean-raw" stamp.
@@ -105,6 +113,8 @@ When we read the *raw* file directly with Spark we observed **723** rows with
 heavy NULL fills (naive split), or **437** with `multiLine` alone; only the
 normalised file yields the expected **256 complete, NULL-free** records.
 
+![03b_spark_analytics_ui.png](/Users/marwan/Documents/ece-dev/S9/bigData/mylabs/project/rep-big-project/local-images/0d636fcaef80f124caa5b2af89ba6ee49d0843c3.png)
+
 ---
 
 ## 5. Results
@@ -125,6 +135,8 @@ layers and counting occurrences:
 | patchouli          | 81          |
 | amber / sandalwood | 72          |
 
+![04_analytics_results.png](/Users/marwan/Documents/ece-dev/S9/bigData/mylabs/project/rep-big-project/local-images/3f0f5503b68d88eb1019a5104cef9124f145d709.png)
+
 **Key finding 2 — gender distribution** (`data/gold/gender_distribution/`):
 
 | Gender    | # Perfumes |
@@ -132,6 +144,8 @@ layers and counting occurrences:
 | for women | 95         |
 | for men   | 84         |
 | unisex    | 77         |
+
+![04b_analytics_result.png](/Users/marwan/Documents/ece-dev/S9/bigData/mylabs/project/rep-big-project/local-images/364a86eb32f48ee80d9165cd5afb90b2199fec88.png)
 
 **Independent verification (by hand).** Starting from the **raw** CSV, take the
 first 5 rows and count every occurrence of the token *vanilla* across the three
@@ -248,4 +262,4 @@ is captured. *(All required by the brief.)*
 ---
 
 *Report generated with scale, quality and reproducibility in mind; all inputs,
-code and outputs live in the public repo. Author: Marwan BENLKHIR, Jeremie GALULA.*
+code and outputs live in the public repo. Author: Marwan BENLKHIR, Jeremie GALLULA.*
